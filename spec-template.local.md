@@ -107,6 +107,11 @@ For each step in PLAN.md:
 I may edit the code while you work: run `git status` before each step and each commit, never overwrite or revert my
 changes, and keep them out of your step's commit.
 
+**Strictly follow the game rules.** Implement them exactly as written, exceptions and optional rules included: don't
+simplify, skip, "improve" or fill in from memory or from similar games. Before each step read its sections in
+`resources/rules.txt`, not a summary of them. Differ from the printed rules only where RTT makes it unavoidable, and
+note it in NOTES.md under "RTT deltas".
+
 When the rules are unclear mid-step, don't stop: pick the most literal reading, mark it `ASSUMED` in NOTES.md with the
 alternatives, keep it easy to change, and carry on. When something is missing, use a clearly marked stand-in, note it,
 and carry on. Stop early only when nothing left in the plan can be done without me.
