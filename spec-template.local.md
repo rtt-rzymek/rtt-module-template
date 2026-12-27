@@ -194,6 +194,9 @@ up at the right step.
   on spaces and pieces. Where a track's boxes are is map data, generated with the map, not pixel offsets in the
   client's code. Markers that share a box stay readable; where a marker or box is something to act on, clicking it
   acts.
+- Use the printed board as much as possible: before adding any panel, dialog or custom widget, look for a printed area
+  that does the job (tracks, boxes, charts and tables included, e.g. highlighting the CRT column and result). Add your
+  own only when there is none, and say why in NOTES.md.
 - The side panel stays simple: the roles, the log, and in `#turn_info` one or two lines at most, only for what has no
   place on the board. Never repeat there what the board already shows. Pools, off-map pieces and trays that the
   board has no room for go beside the map, not in the side panel.
