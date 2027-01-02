@@ -91,11 +91,22 @@ carry out the whole plan without stopping, one commit per step, and stop at the 
 4. Map: scrub the template (see Starting point), then get as far as you can by yourself:
    - Hex map: put the grid into `tools/map/hex/grid.ts`, from the VASSAL module or measured. Make borderline partial
      hexes at the map's edges playable, and list them for me.
-   - Area / point-to-point map: **don't extract areas from the image.** The source is `resources/map-areas.svg` (one
-     closed straight-line path per area, shared borders snapped; ids matching the printed names, labels as the names
-     to show); `pnpm gen:map` generates the map data from it. If the VASSAL module has the areas
-     as zones, make it with `pnpm exec rtt-vassal resources/<game>.vmod --areas "<board>"` and check it; otherwise ask
-     me to draw it, as soon as you know it's needed.
+   - Area / point-to-point map: the source is `resources/map-areas.svg` (one closed straight-line path per area, shared
+     borders snapped; ids matching the printed names, labels as the names to show); `pnpm gen:map` generates the map
+     data from it. Make it yourself, replacing the template's sample:
+     - If the VASSAL module has the areas as zones: `pnpm exec rtt-vassal resources/<game>.vmod --areas "<board>"`.
+     - If it doesn't, or there is no module, **always detect them from the map image**, with a tool of this module
+       (`tools/map/area/detect-areas.ts`, run by `pnpm detect:areas`). If only some areas are zones, detect the rest.
+       What tends to work: a mask of the printed borders by colour and width; areas grown from a point known to lie in
+       each (e.g. its printed name), so that they don't leak through gaps in the lines; each shared border traced and
+       simplified once, so that both neighbours get the same points. Like the terrain detector, it
+       doesn't replace areas that are already there unless run with `--overwrite`.
+     - Either way, check the result before showing it to me: every area of the rules and the map is there, once; the
+       adjacencies match the printed borders; drawn over the map image, the outlines follow them. Improve the detector
+       until they do, or until it gets no better.
+     - Don't ask me to draw areas during step 0, even when the detection is poor: show me the best result at the stop,
+       with the areas and borders you are unsure of. Only if I reject the detected areas there do I draw them in
+       Inkscape, starting from the detected SVG where it helps.
    - Add a layer to `tools/map/layers.ts` for everything the rules need to know about the map, and detect what you can
      from the image with a tool. It fills only empty layers, and replaces marked ones only when run with
      `--overwrite`: never overwrite my corrections.
@@ -259,7 +270,8 @@ else to go on: "continue" means read spec.md, PLAN.md and NOTES.md, set up the e
 
 ## Ask me for
 
-- The areas SVG (area maps), or corrections to it.
+- Approval of the areas (area maps), or corrections to them. Only if I reject the detected ones: the areas SVG, drawn
+  in Inkscape.
 - Terrain marking with the editor.
 - The rulebook page, if the PDF tools can't be installed.
 - Any rule reading that changes how the game plays.

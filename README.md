@@ -34,7 +34,7 @@ Node 24 or later, pnpm (`corepack enable`). `RTT_DIR` is a checkout of the RTT s
 | `pnpm run build` | bundle into `$RTT_DIR/public/<id>`, then tsc, lint and tests (with the random playouts against the build) |
 | `pnpm build:tsc`, `pnpm build:lint`, `CI=1 pnpm vitest run` | the checks one by one |
 | `timeout 180 env MAX_TIMEOUT=20000 pnpm fuzz` | the server's fuzzer; then look for errors in `$RTT_DIR/fuzzer/log-<id>.txt` |
-| `pnpm gen:map` / `pnpm gen:map:area` | regenerate the map data and map.svg from the hex grid / the hand-drawn areas |
+| `pnpm gen:map` / `pnpm gen:map:area` | regenerate the map data and map.svg from the hex grid / the areas SVG |
 | `pnpm harness` | the built module in the real client, without a server or an account, at http://localhost:8766 (see `tools/harness.ts`) |
 | `pnpm edit:terrain` | the terrain editor, at http://localhost:8765 |
 | `pnpm exec rtt-rulebook resources/rules.pdf --title "My Game - Rules"` | the rules as an HTML page, in `public/info/` |
@@ -70,7 +70,9 @@ Both pipelines write the same files: `src/rules/game/map-data.ts` (spaces, names
 layer). So the rules and the client work with either kind of map.
 
 - Hex map: measure the printed grid into `tools/map/hex/grid.ts` and set the map image there.
-- Area map: draw `resources/map-areas.svg` over the map image (see `tools/map/area/gen-map.ts`) and set the image there.
+- Area map: make `resources/map-areas.svg` (its format is in `tools/map/area/gen-map.ts`) and set the map image there.
+  The areas come from the VASSAL module's zones (`rtt-vassal --areas`), else from a detector written for the map image;
+  drawing them by hand in Inkscape is the fallback.
 
 Mark the terrain with `pnpm edit:terrain`: it edits `tools/map/<kind>/terrain.json` for the map last generated.
 Add layers in `tools/map/layers.ts`. The editor (`tools/terrain-editor/`) is the module's own copy, not part of the

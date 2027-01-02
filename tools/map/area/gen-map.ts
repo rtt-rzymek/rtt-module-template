@@ -1,5 +1,5 @@
-// Area map: resources/map-areas.svg, drawn by hand over the map image, and the terrain of tools/map/area/terrain.json
-// to the rules' map data and map.svg (see ../write-map.ts). Run with: pnpm gen:map:area
+// Area map: resources/map-areas.svg (from VASSAL zones, detected from the map image, or drawn by hand) and the terrain of
+// tools/map/area/terrain.json to the rules' map data and map.svg (see ../write-map.ts). Run with: pnpm gen:map:area
 //
 // map-areas.svg: in a layer (a <g>) with the id or Inkscape label "areas", one closed straight-line path per area,
 // borders shared with the neighbours snapped onto each other (touching only at a corner doesn't make areas adjacent).
